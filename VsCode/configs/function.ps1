@@ -15,17 +15,26 @@ function create-configuration{
 
     begin{
         Write-Output "Begin Block"
+        $CounterPassed=0
+        $CounterFailed=0
     }
 
     process{
-        Write-Output "making config for $Name, with version $Version for $OperatingSystem"
-        New-Item -Path $Path -Name "$($Name).cfg" -ItemType file
-        $Version | Out-File -FilePath "$Path\$($Name).cfg" -Force
-        $OperatingSystem | Out-File -FilePath "$Path\$($Name).cfg" -Append -Force
+        try{
+            Write-Output "making config for $Name, with version $Version for $OperatingSystem"
+            New-Item -Path $Path -Name "$($Name).cfg" -ItemType file
+            $Version | Out-File -FilePath "$Path\$($Name).cfg" -Force
+            $OperatingSystem | Out-File -FilePath "$Path\$($Name).cfg" -Append -Force
+            $CounterPassed++
+        }catch{
+            Write-Output $_.Exception.Message
+            $CounterFailed++
+        }
     }
 
     end{
         Write-Output "End Block"
+        Write-Output "Configurations created: $CounterPassed, Configurations failed: $CounterFailed"
     }
 }
 $ConfigPath="C:\Users\Jason\MSSA-Lab\VsCode\configs"
