@@ -30,6 +30,8 @@ function create-configuration{
             Write-Verbose $_.Exception.Message
             $CounterFailed++
         }
+        Write-Debug "Configurations created: $CounterPassed"
+        Write-Debug "Configurations failed: $CounterFailed"
     }
 
     end{

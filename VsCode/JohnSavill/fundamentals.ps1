@@ -1,0 +1,3 @@
+$PSVersiontable
+
+Get-Module -ListAvailable
