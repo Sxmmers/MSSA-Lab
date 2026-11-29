@@ -22,7 +22,7 @@ function create-configuration{
     process{
         try{
             Write-Output "making config for $Name, with version $Version for $OperatingSystem"
-            New-Item -Path $Path -Name "$($Name).cfg" -ItemType file
+            New-Item -Path $Path -Name "$($Name).cfg" -ItemType file -ErrorAction Stop
             $Version | Out-File -FilePath "$Path\$($Name).cfg" -Force
             $OperatingSystem | Out-File -FilePath "$Path\$($Name).cfg" -Append -Force
             $CounterPassed++
