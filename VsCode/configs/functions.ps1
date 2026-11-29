@@ -1,20 +1,36 @@
 function create-configuration{
     [CmdletBinding()]
     param(
-        [Parameter(Mandatory)]
+        [Parameter(Mandatory, ValueFromPipeLine)]
         [string]$Name,
         [Parameter()]
         [string]$Version ="1.0.0",
         [Parameter(Mandatory)]
-        [String]$Path
+        [String]$Path,
+        [Parameter()]
+        [ValidateSet("Linux","Windows")]
+        [string]$OperatingSystem="Windows"
+
     )
-    Write-Output "making config for $Name, with version $Version"
-    New-Item -Path $Path -Name "$($Name).cfg" -ItemType file
-    $Version | Out-File -FilePath "$Path\$($Name).cfg" -Force
+
+    begin{
+        Write-Output "Begin Block"
+    }
+
+    process{
+        Write-Output "making config for $Name, with version $Version for $OperatingSystem"
+        New-Item -Path $Path -Name "$($Name).cfg" -ItemType file
+        $Version | Out-File -FilePath "$Path\$($Name).cfg" -Force
+        $OperatingSystem | Out-File -FilePath "$Path\$($Name).cfg" -Append -Force
+    }
+
+    end{
+        Write-Output "End Block"
+    }
 }
 $ConfigPath="C:\Users\Jason\MSSA-Lab\VsCode\configs"
 
-create-configuration -Name "Testconfig" -Version "1.0.1" -Path $ConfigPath
 
+$Names=@("testconfig1","testconfig2","testconfig3")
 
-
+$Names | create-configuration -Path $ConfigPath
