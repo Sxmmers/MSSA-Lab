@@ -34,6 +34,17 @@ int num3 = (int)bigNum3;
 Console.WriteLine(bigNum3);
 Console.WriteLine(num3);
 
+//Type converstion
+string myDoubleString = myDouble.ToString();
+
+string myNumber1 = "2";
+string myNumber2 = "4";
+double myNumber3 = Double.Parse(myNumber1);
+double myNumber4 = Double.Parse(myNumber2);
+double myNumber5 = Double.TryParse();
+Console.WriteLine(myNumber3  + myNumber4);
+
+
 
 
 Console.Read();
